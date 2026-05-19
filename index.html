@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chính Sách Quyền Riêng Tư – Thirsty Bot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", -apple-system, sans-serif;
+      background: #f8faff;
+      color: #1e293b;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(160deg, #1d4ed8 0%, #4f46e5 50%, #7c3aed 100%);
+      padding: 80px 40px 100px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0; right: 0;
+      height: 60px;
+      background: #f8faff;
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+
+    .hero-icon {
+      width: 64px;
+      height: 64px;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: rgba(255,255,255,0.75);
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      border-radius: 999px;
+      padding: 5px 16px;
+      font-size: 0.78rem;
+    }
+
+    /* ── BODY ── */
+    .body-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 40px 80px;
+    }
+
+    /* ── TIMELINE ── */
+    .timeline {
+      position: relative;
+      padding-left: 52px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 15px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, #4f46e5, #7c3aed, transparent);
+      border-radius: 2px;
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 52px;
+    }
+
+    .tl-item:last-child { margin-bottom: 0; }
+
+    .tl-dot {
+      position: absolute;
+      left: -44px;
+      top: 4px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #4f46e5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #4f46e5;
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.08);
+    }
+
+    .tl-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 0.93rem;
+      color: #475569;
+      line-height: 1.85;
+      margin-bottom: 8px;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    strong { color: #1e40af; font-weight: 500; }
+
+    ul { list-style: none; margin-top: 8px; }
+
+    ul li {
+      font-size: 0.93rem;
+      color: #475569;
+      line-height: 1.8;
+      padding: 7px 0 7px 16px;
+      position: relative;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    ul li:last-child { border-bottom: none; }
+
+    ul li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #818cf8;
+    }
+
+    /* ── NOTICE ── */
+    .notice {
+      background: #eff6ff;
+      border-left: 3px solid #3b82f6;
+      border-radius: 0 10px 10px 0;
+      padding: 12px 16px;
+      margin-top: 14px;
+      font-size: 0.87rem;
+      color: #1d4ed8;
+      line-height: 1.7;
+    }
+
+    /* ── CONTACT ── */
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .contact-cards { grid-template-columns: 1fr; }
+      .body-wrap { padding: 40px 20px 60px; }
+      .timeline { padding-left: 40px; }
+      .hero { padding: 60px 20px 80px; }
+    }
+
+    .cc {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 18px;
+      text-decoration: none;
+      color: inherit;
+      transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+    }
+
+    .cc:hover {
+      box-shadow: 0 8px 24px rgba(79, 70, 229, 0.12);
+      border-color: #818cf8;
+      transform: translateY(-2px);
+    }
+
+    .cc-icon {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .cc-label {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .cc-val {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #1e293b;
+      word-break: break-all;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1e293b;
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+
+    footer strong { color: #94a3b8; font-weight: 500; }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-icon">💧</div>
+  <h1>Chính Sách Quyền Riêng Tư</h1>
+  <p>Thirsty Bot – Ứng dụng nhắc nhở uống nước thông minh</p>
+  <span class="hero-pill">Cập nhật lần cuối: 19/05/2026</span>
+</div>
+
+<div class="body-wrap">
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-dot">01</div>
+      <div class="tl-title">Giới thiệu</div>
+      <p>Chào mừng bạn đến với <strong>Thirsty Bot</strong>. Chính sách này giải thích cách chúng tôi thu thập, sử dụng và bảo vệ thông tin của bạn khi sử dụng ứng dụng trên thiết bị di động.</p>
+      <p>Bằng cách sử dụng ứng dụng, bạn đồng ý với các điều khoản được mô tả trong chính sách này.</p>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">02</div>
+      <div class="tl-title">Thông tin chúng tôi thu thập</div>
+      <ul>
+        <li><strong>Thông tin bạn cung cấp:</strong> tên, cân nặng, mục tiêu uống nước hàng ngày.</li>
+        <li><strong>Dữ liệu sử dụng:</strong> lịch sử uống nước, thời gian nhắc nhở, tùy chọn cài đặt.</li>
+        <li><strong>Dữ liệu thiết bị:</strong> loại thiết bị, hệ điều hành, mã định danh quảng cáo.</li>
+      </ul>
+      <div class="notice">
+        ✦ &nbsp;Dữ liệu sức khỏe của bạn được lưu cục bộ trên thiết bị và <strong>không được chia sẻ</strong> với máy chủ của chúng tôi.
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">03</div>
+      <div class="tl-title">Mục đích sử dụng thông tin</div>
+      <ul>
+        <li>Cung cấp và cải thiện tính năng của ứng dụng.</li>
+        <li>Gửi thông báo nhắc nhở uống nước theo cài đặt của bạn.</li>
+        <li>Hiển thị quảng cáo thông qua <strong>Google AdMob</strong>.</li>
+        <li>Xử lý giao dịch mua gói đăng ký qua <strong>Google Play</strong>.</li>
+        <li>Phân tích và cải thiện trải nghiệm người dùng.</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">04</div>
+      <div class="tl-title">Chia sẻ thông tin với bên thứ ba</div>
+      <p>Chúng tôi <strong>không bán</strong> thông tin cá nhân của bạn. Dữ liệu chỉ được chia sẻ với:</p>
+      <ul>
+        <li><strong>Google AdMob</strong> – để hiển thị quảng cáo phù hợp.</li>
+        <li><strong>Google Play Billing</strong> – để xử lý thanh toán và đăng ký.</li>
+        <li><strong>Firebase</strong> – để phân tích ứng dụng (nếu có).</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">05</div>
+      <div class="tl-title">Quyền của người dùng</div>
+      <ul>
+        <li>Truy cập, chỉnh sửa hoặc xóa dữ liệu cá nhân trong ứng dụng.</li>
+        <li>Tắt thông báo bất kỳ lúc nào trong cài đặt thiết bị.</li>
+        <li>Hủy đăng ký gói trả phí qua Google Play bất kỳ lúc nào.</li>
+        <li>Yêu cầu xóa toàn bộ dữ liệu bằng cách liên hệ với chúng tôi.</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">06</div>
+      <div class="tl-title">Bảo mật dữ liệu</div>
+      <p>Chúng tôi áp dụng các biện pháp bảo mật hợp lý để bảo vệ thông tin của bạn. Dữ liệu cá nhân được lưu trữ cục bộ trên thiết bị và không được truyền lên máy chủ mà không có sự đồng ý rõ ràng của bạn.</p>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">07</div>
+      <div class="tl-title">Trẻ em</div>
+      <p>Ứng dụng không dành cho trẻ em dưới <strong>13 tuổi</strong>. Chúng tôi không cố ý thu thập thông tin từ trẻ em dưới độ tuổi này. Nếu phát hiện, dữ liệu đó sẽ được xóa ngay lập tức.</p>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">08</div>
+      <div class="tl-title">Thay đổi chính sách</div>
+      <p>Chúng tôi có thể cập nhật chính sách này theo thời gian. Mọi thay đổi sẽ được đăng tại trang này với ngày cập nhật mới nhất. Việc tiếp tục sử dụng ứng dụng đồng nghĩa với việc bạn chấp nhận chính sách mới.</p>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">09</div>
+      <div class="tl-title">Liên hệ</div>
+      <p>Nếu bạn có câu hỏi về chính sách này, vui lòng liên hệ với chúng tôi qua:</p>
+      <div class="contact-cards">
+        <div class="cc" style="cursor:default;">
+          <span class="cc-icon">👤</span>
+          <div class="cc-label">Người phát triển</div>
+          <div class="cc-val">Duy Khiêm</div>
+        </div>
+        <a class="cc" href="mailto:khiemk31@gmail.com">
+          <span class="cc-icon">✉️</span>
+          <div class="cc-label">Email</div>
+          <div class="cc-val">khiemk31@gmail.com</div>
+        </a>
+        <a class="cc" href="tel:+84376892920">
+          <span class="cc-icon">📱</span>
+          <div class="cc-label">Số điện thoại</div>
+          <div class="cc-val">0376 892 920</div>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  © 2026 <strong>Thirsty Bot</strong> · NextGenSoft · com.nextgensoft.thirstybot
+</footer>
+
+</body>
+</html>
